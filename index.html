@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AsaanTools - Free Online Tools</title>
+<style>
+body{font-family:Arial; background:#f0f4ff; margin:0; padding:15px; text-align:center}
+h1{color:#1a3cff}
+.box{background:white; padding:20px; border-radius:20px; max-width:500px; margin:auto; box-shadow:0 5px 15px rgba(0,0,0,0.1)}
+button{background:#1a3cff; color:white; border:none; padding:12px 25px; border-radius:10px; font-size:16px; margin-top:10px}
+input{width:100%; padding:10px; margin-top:10px}
+img{max-width:100%; margin-top:15px; border-radius:10px}
+.tool{background:white; padding:15px; border-radius:15px; margin:10px auto; max-width:500px; text-align:left}
+</style>
+</head>
+<body>
+<h1>AsaanTools</h1>
+<p>سب ٹولز بالکل فری ہیں - کوئی سائن اپ نہیں</p>
+<div class="box">
+<h2>📸 Image Compressor</h2>
+<p>تصویر چنیں، چھوٹی کریں، ڈاؤن لوڈ کریں</p>
+<input type="file" id="photo" accept="image/*"><br>
+<label>Quality:</label>
+<input type="range" id="quality" min="10" max="90" value="60"><br>
+<button onclick="chotiKaro()">تصویر چھوٹی کرو</button><br>
+<img id="result"><br>
+<a id="download" download="asaantools-photo.jpg"><button>⬇️ ڈاؤن لوڈ کرو</button></a>
+<p id="info"></p>
+</div>
+<div class="tool"><b>🔲 QR Code Banane Wala</b><br>جلد آ رہا ہے...</div>
+<div class="tool"><b>📄 JPG to PDF</b><br>جلد آ رہا ہے...</div>
+<div class="tool"><b>🎂 Age Calculator</b><br>جلد آ رہا ہے...</div>
+<script>
+function chotiKaro(){
+  let file = document.getElementById('photo').files[0];
+  if(!file){ alert('پہلے تصویر چنیں'); return; }
+  let q = document.getElementById('quality').value / 100;
+  let reader = new FileReader();
+  reader.onload = function(e){
+    let img = new Image();
+    img.onload = function(){
+      let canvas = document.createElement('canvas');
+      canvas.width = img.width * 0.7;
+      canvas.height = img.height * 0.7;
+      let ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      let out = canvas.toDataURL('image/jpeg', q);
+      document.getElementById('result').src = out;
+      document.getElementById('download').href = out;
+      document.getElementById('info').innerText = 'ہو گیا! اب ڈاؤن لوڈ دباؤ';
+    }
+    img.src = e.target.result;
+  }
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
